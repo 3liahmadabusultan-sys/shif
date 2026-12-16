@@ -1,1 +1,0 @@
-import{r as t,c as e,j as r,b as o}from"./index-BrMOyvxu.js";import{A as s}from"./storefront-Bhre5nSf.js";import"./Toast-DwKiApkw.js";import"./TopProgressBar-BO1VVKzV.js";t();e.createRoot(document.getElementById("root")).render(r.jsx(o.StrictMode,{children:r.jsx(s,{})}));
