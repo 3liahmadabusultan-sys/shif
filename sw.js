@@ -1,5 +1,5 @@
 /* Chef Khaled Abu Sultan PWA service worker */
-const CACHE_NAME = 'abusultan-v8';
+const CACHE_NAME = 'abusultan-v9';
 const SHELL = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const SHELL = [
   './menu.html',
   './contact.html',
   './cart.html',
+  './account.html',
   './app.html',
   './manifest.webmanifest',
   './logo.png',
@@ -58,6 +59,8 @@ self.addEventListener('fetch', (event) => {
       ? './contact.html'
       : url.pathname.endsWith('/cart.html')
       ? './cart.html'
+      : url.pathname.endsWith('/account.html')
+      ? './account.html'
       : url.pathname.endsWith('/app.html')
       ? './app.html'
       : './index.html';
