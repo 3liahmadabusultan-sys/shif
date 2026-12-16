@@ -20,6 +20,8 @@
         window.location.replace(path.replace(/\/$/, '') + '.html');
       } else if (/\/download\/?$/.test(path)) {
         window.location.replace(path.replace(/\/$/, '') + '.html');
+      } else if (/\/track\/?$/.test(path)) {
+        window.location.replace(path.replace(/\/$/, '') + '.html');
       } else if (path && path !== '/') {
         window.location.replace(window.location.origin + window.location.pathname.split('/').slice(0, 2).join('/') + '/#/');
       }

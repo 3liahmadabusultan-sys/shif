@@ -1,1 +1,0 @@
-const s="abusultan_customer_session";function t(e){localStorage.setItem(s,JSON.stringify(e))}function o(){try{const e=localStorage.getItem(s);return e?JSON.parse(e):null}catch{return null}}function n(){localStorage.removeItem(s)}export{n as c,o as l,t as s};
