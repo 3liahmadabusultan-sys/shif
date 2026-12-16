@@ -1,5 +1,5 @@
 /* Chef Khaled Abu Sultan PWA service worker */
-const CACHE_NAME = 'abusultan-v11';
+const CACHE_NAME = 'abusultan-v12';
 const SHELL = [
   './',
   './index.html',
