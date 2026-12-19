@@ -39,21 +39,6 @@
       "purpose": "maskable"
     }
   ],
-  "screenshots": [
-    {
-      "src": "./screenshots/mobile-home.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "واجهة مطبخ الشيف خالد أبو سلطان"
-    },
-    {
-      "src": "./screenshots/desktop-home.png",
-      "sizes": "1440x900",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "الواجهة الرئيسية والمنيو"
-    }
-  ],
+  "screenshots": [],
   "prefer_related_applications": false
 }
