@@ -109,12 +109,16 @@ self.addEventListener('push', (event) => {
     data = { body: event.data ? event.data.text() : '' };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'الشيف خالد أبو سلطان', {
-      body: data.body || '',
-      icon: './icons/icon-192.png',
-      badge: './favicon.png',
-      data: { url: data.url || './' },
-    })
+    (async () => {
+      const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      clients.forEach((client) => client.postMessage({ type: 'push-received', data }));
+      await self.registration.showNotification(data.title || 'الشيف خالد أبو سلطان', {
+        body: data.body || '',
+        icon: './icons/icon-192.png',
+        badge: './favicon.png',
+        data: { url: data.url || './' },
+      });
+    })()
   );
 });
 
