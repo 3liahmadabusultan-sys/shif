@@ -1,5 +1,5 @@
 /* Chef Khaled Abu Sultan PWA service worker */
-const CACHE_NAME = 'abusultan-v14';
+const CACHE_NAME = 'abusultan-v15';
 const SHELL = [
   './',
   './index.html',
@@ -106,29 +106,59 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { body: event.data ? event.data.text() : '' };
+    data = {};
   }
+
   event.waitUntil(
     (async () => {
+      // 1) Always show the notification first, with a minimal fallback.
+      try {
+        await self.registration.showNotification(data.title || 'الشيف خالد أبو سلطان', {
+          body: data.body || '',
+          icon: './icons/icon-192.png',
+          badge: './favicon.png',
+          data: { url: data.url || './' },
+        });
+      } catch {
+        try {
+          await self.registration.showNotification('الشيف خالد أبو سلطان', {
+            body: data.body || '',
+          });
+        } catch {
+          // nothing else we can do
+        }
+      }
+
+      // 2) Diagnostics must never affect the notification.
       try {
         const cache = await caches.open('abusultan-push-log');
         const keys = await cache.keys();
         if (keys.length >= 20) await cache.delete(keys[0]);
         await cache.put(
           new Request(`/push-log/${Date.now()}`),
-          new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } })
+          new Response(JSON.stringify(data), {
+            headers: { 'Content-Type': 'application/json' },
+          })
         );
       } catch {
-        // logging must never block the notification
+        // ignore
       }
-      const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-      clients.forEach((client) => client.postMessage({ type: 'push-received', data }));
-      await self.registration.showNotification(data.title || 'الشيف خالد أبو سلطان', {
-        body: data.body || '',
-        icon: './icons/icon-192.png',
-        badge: './favicon.png',
-        data: { url: data.url || './' },
-      });
+
+      try {
+        const clients = await self.clients.matchAll({
+          type: 'window',
+          includeUncontrolled: true,
+        });
+        clients.forEach((client) => {
+          try {
+            client.postMessage({ type: 'push-received', data });
+          } catch {
+            // ignore a closed client
+          }
+        });
+      } catch {
+        // ignore
+      }
     })()
   );
 });
