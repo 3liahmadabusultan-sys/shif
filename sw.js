@@ -110,6 +110,17 @@ self.addEventListener('push', (event) => {
   }
   event.waitUntil(
     (async () => {
+      try {
+        const cache = await caches.open('abusultan-push-log');
+        const keys = await cache.keys();
+        if (keys.length >= 20) await cache.delete(keys[0]);
+        await cache.put(
+          new Request(`/push-log/${Date.now()}`),
+          new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } })
+        );
+      } catch {
+        // logging must never block the notification
+      }
       const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       clients.forEach((client) => client.postMessage({ type: 'push-received', data }));
       await self.registration.showNotification(data.title || 'الشيف خالد أبو سلطان', {
